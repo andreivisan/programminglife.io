@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect x="8" y="8" width="52" height="52" rx="12" fill="#1C1C1D"/>
+  <rect x="4" y="4" width="52" height="52" rx="12" fill="#141415" stroke="#1C1C1D" stroke-width="3"/>
+  <text x="30" y="40" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="29" fill="#FAFAFB" letter-spacing="-1">pl<tspan fill="#FF4000">.</tspan></text>
+</svg>

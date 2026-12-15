@@ -1,8 +1,10 @@
 ---
 title: "From Coding to Craft: The Real Divide Between Coders and Professional Enterprise Software Engineers"
-excerpt: "Let’s dive together into a realm where not all code is created equal..."
 date: "2024-03-16"
-readTime: "7 min read"
+excerpt: "Let’s dive together into a realm where not all code is created equal..."
+tags:
+  - engineering
+  - enterprise
 ---
 
 Let’s dive together into a realm where not all code is created equal, and discover what truly sets apart the real Enterprise Software Engineers from those who merely ‘make things work’.

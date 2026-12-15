@@ -1,8 +1,10 @@
 ---
-title: "The World Doesn’t Change in 7 Months, But You Can"
-excerpt: "In just seven months, the world might not change much, but you certainly can."
+title: "The World Does Not Change in 7 Months, But You Can"
 date: "2024-05-04"
-readTime: "8 min read"
+excerpt: "In just seven months, the world might not change much, but you certainly can..."
+tags:
+  - engineering
+  - self-improvement
 ---
 
 In just seven months, the world might not change much, but you certainly can. As a seasoned software developer, I’ve navigated the swift currents of technology and personal ambition to discover that focus — not speed — is the key to profound and lasting improvement. Join me as we explore how setting a deliberate pace in a fast-moving world can lead to significant personal and professional growth. Whether you’re polishing your coding skills or shaping your career path, let’s learn to harness the power of dedicating time to what truly matters.
@@ -99,6 +101,3 @@ Remember, finishing is a habit, just like anything else. The more you practice i
 We live in interesting and challenging times. Working at a slow and focused pace might seem impossible with the speed at which things change and evolve. But that’s just a perception — in reality, it isn’t impossible. We might not always have five years to focus on one thing, but we can adapt and invest a substantial number of months in whatever we feel is valuable to us. Let’s not allow this fast-paced era to hinder our growth. Instead, let’s create our own timeline that allows us to evolve and create at a pace we are comfortable with, while taking advantage of all the progress around us.
 
 Thank you for reading.
-
-
-

@@ -1,69 +1,38 @@
-# Welcome to your Lovable project
+# programminglife
 
-## Project info
+Personal website, blog, and resume for **Andrei Visan** (`programminglife.io`).
 
-**URL**: https://lovable.dev/projects/44d36fab-5b3e-41a6-86fe-d9a3c4a9159f
+Built with Vite, React, TypeScript, and Tailwind CSS in a flat, gradient-free editorial neobrutalism style.
 
-## How can I edit this code?
-
-There are several ways of editing your application.
-
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/44d36fab-5b3e-41a6-86fe-d9a3c4a9159f) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+## Local development
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+npm ci
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+Build and preview:
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+```sh
+npm run build
+npm run preview
+```
 
-**Use GitHub Codespaces**
+## Adding a blog post
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+Drop a `.md` file into `src/content/posts/<slug>.md` with YAML frontmatter:
 
-## What technologies are used for this project?
+```markdown
+---
+title: "Your Post Title"
+date: "2026-12-15"
+excerpt: "Optional short summary (auto-derived if omitted)."
+tags:
+  - engineering
+draft: false
+---
 
-This project is built with .
+Your Markdown content here.
+```
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/44d36fab-5b3e-41a6-86fe-d9a3c4a9159f) and click on Share -> Publish.
-
-## I want to use a custom domain - is that possible?
-
-We don't support custom domains (yet). If you want to deploy your project under your own domain then we recommend using Netlify. Visit our docs for more details: [Custom domains](https://docs.lovable.dev/tips-tricks/custom-domain/)
+Posts are automatically discovered at build time, sorted newest-first, and served at `/blog/<slug>` with reading-time estimation, a generated table of contents, GitHub Flavored Markdown (tables, task lists, strikethrough), and syntax-highlighted code blocks with copy buttons. Set `draft: true` to hide a post.

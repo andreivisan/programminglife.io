@@ -1,93 +1,131 @@
+import { useEffect, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+import { SITE } from "@/data/site";
+import { BrandMark } from "./Icons";
 
-import { useState } from "react";
-import { Link } from "react-router-dom";
-import { Menu, X } from "lucide-react";
-import { Button } from "./ui/button";
+const NAV_ITEMS = [
+  { label: "Home", to: "/" },
+  { label: "Blog", to: "/blog" },
+  { label: "Courses", to: "/#courses" },
+  { label: "Resume", to: "/resume" },
+] as const;
 
-export const Navbar = () => {
-  const [isOpen, setIsOpen] = useState(false);
+export function Navbar() {
+  const [open, setOpen] = useState(false);
+  const { pathname, hash } = useLocation();
+
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname, hash]);
+
+  const isActive = (to: string) => {
+    if (to === "/") return pathname === "/" && hash !== "#courses";
+    if (to === "/#courses") return pathname === "/" && hash === "#courses";
+    if (to === "/blog") return pathname === "/blog" || pathname.startsWith("/blog/");
+    return pathname === to;
+  };
 
   return (
-    <nav className="fixed w-full z-50 bg-background/80 backdrop-blur-lg border-b border-white/10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between h-16">
-          <div className="flex-shrink-0 flex items-center">
-            <Link to="/" className="text-xl font-bold font-orbitron text-neon-cyan hover:text-neon-cyan/80 transition-colors">
-              programminglife.io
-            </Link>
-          </div>
-          
-          {/* Desktop menu */}
-          <div className="hidden md:flex items-center space-x-8">
-            <Link to="/about" className="font-orbitron text-mint hover:text-mint-muted transition-colors">
-              About
-            </Link>
-            <Link to="/blog" className="font-orbitron text-mint hover:text-mint-muted transition-colors">
-              Blog
-            </Link>
-            <Link to="/pricing" className="font-orbitron text-mint hover:text-mint-muted transition-colors">
-              Pricing
-            </Link>
-            <Link to="/contact" className="font-orbitron text-mint hover:text-mint-muted transition-colors">
-              Contact
-            </Link>
-            <Button asChild variant="secondary" className="bg-neon-purple hover:bg-neon-purple/80 font-orbitron">
-              <Link to="/contact">Get Started</Link>
-            </Button>
-          </div>
+    <header className="sticky top-0 z-40 w-full bg-paper border-b-2 border-ink">
+      <div className="container">
+        <div className="flex items-center justify-between h-[68px] gap-4">
+          <Link
+            to="/"
+            className="inline-flex items-center gap-2.5 group focus-visible:rounded-lg"
+            aria-label="programminglife by Andrei Visan — Home"
+          >
+            <BrandMark className="w-8 h-8 transition-transform duration-150 group-hover:translate-x-[1px] group-hover:translate-y-[1px]" />
+            <span className="flex flex-col sm:flex-row sm:items-baseline sm:gap-2 leading-none">
+              <span className="font-editorial font-semibold text-xl sm:text-2xl tracking-tight text-ink">
+                {SITE.name}
+                <span className="text-signal">.</span>
+              </span>
+              <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.12em] text-ink-muted mt-0.5 sm:mt-0">
+                by {SITE.author}
+              </span>
+            </span>
+          </Link>
 
-          {/* Mobile menu button */}
-          <div className="md:hidden flex items-center">
-            <button
-              onClick={() => setIsOpen(!isOpen)}
-              className="text-mint hover:text-mint-muted"
+          <nav className="hidden md:flex items-center gap-1.5" aria-label="Primary">
+            {NAV_ITEMS.map((item) => {
+              const active = isActive(item.to);
+              return (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  className={`font-display text-sm font-semibold px-3.5 py-2 rounded-full border-2 transition-colors duration-150 ${
+                    active
+                      ? "border-ink bg-mint text-ink-deep"
+                      : "border-transparent text-ink hover:border-ink hover:bg-surface"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+            <a
+              href={SITE.hudwardUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="ml-2 neo-btn-dark !py-2 !px-4 !text-sm"
             >
-              {isOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
-          </div>
+              <span className="w-2 h-2 rounded-full bg-mint inline-block" aria-hidden="true" />
+              Hudward
+              <ArrowUpRight className="w-4 h-4" />
+            </a>
+          </nav>
+
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            aria-label={open ? "Close menu" : "Open menu"}
+            className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl border-2 border-ink bg-surface text-ink shadow-brutal-xs active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
+          >
+            {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
         </div>
       </div>
 
-      {/* Mobile menu */}
-      {isOpen && (
-        <div className="md:hidden">
-          <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-background/95 backdrop-blur-lg">
-            <Link
-              to="/about"
-              className="block px-3 py-2 font-orbitron text-mint hover:text-mint-muted transition-colors"
-              onClick={() => setIsOpen(false)}
+      {open && (
+        <div
+          id="mobile-nav"
+          className="md:hidden border-t-2 border-ink bg-surface px-5 py-4"
+        >
+          <nav className="flex flex-col gap-2" aria-label="Mobile navigation">
+            {NAV_ITEMS.map((item) => {
+              const active = isActive(item.to);
+              return (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  className={`font-display font-semibold text-base px-4 py-2.5 rounded-xl border-2 transition-colors ${
+                    active
+                      ? "border-ink bg-mint text-ink-deep"
+                      : "border-ink/15 bg-paper text-ink hover:border-ink"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+            <a
+              href={SITE.hudwardUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-2 neo-btn-dark w-full justify-between !py-3 !px-4"
             >
-              About
-            </Link>
-            <Link
-              to="/blog"
-              className="block px-3 py-2 font-orbitron text-mint hover:text-mint-muted transition-colors"
-              onClick={() => setIsOpen(false)}
-            >
-              Blog
-            </Link>
-            <Link
-              to="/pricing"
-              className="block px-3 py-2 font-orbitron text-mint hover:text-mint-muted transition-colors"
-              onClick={() => setIsOpen(false)}
-            >
-              Pricing
-            </Link>
-            <Link
-              to="/contact"
-              className="block px-3 py-2 font-orbitron text-mint hover:text-mint-muted transition-colors"
-              onClick={() => setIsOpen(false)}
-            >
-              Contact
-            </Link>
-            <div className="px-3 py-2">
-              <Button asChild className="w-full bg-neon-purple hover:bg-neon-purple/80 font-orbitron">
-                <Link to="/contact" onClick={() => setIsOpen(false)}>Get Started</Link>
-              </Button>
-            </div>
-          </div>
+              <span className="inline-flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-mint inline-block" aria-hidden="true" />
+                Hudward — hudward.com
+              </span>
+              <ArrowUpRight className="w-4 h-4" />
+            </a>
+          </nav>
         </div>
       )}
-    </nav>
+    </header>
   );
-};
+}
