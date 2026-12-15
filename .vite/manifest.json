@@ -1,11 +1,23 @@
 {
   "index.html": {
-    "file": "assets/index.CRzBINtW.js",
+    "file": "assets/index.87slRnxM.js",
     "name": "index",
     "src": "index.html",
     "isEntry": true,
+    "dynamicImports": [
+      "src/pages/BlogPost.tsx"
+    ],
     "css": [
-      "assets/index.BOXUivKB.css"
+      "assets/index.Dz4EGR-G.css"
+    ]
+  },
+  "src/pages/BlogPost.tsx": {
+    "file": "assets/BlogPost.Cw1rEIRG.js",
+    "name": "BlogPost",
+    "src": "src/pages/BlogPost.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html"
     ]
   }
 }
