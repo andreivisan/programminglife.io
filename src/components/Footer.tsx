@@ -16,7 +16,7 @@ export function Footer() {
               </span>
             </Link>
             <p className="mt-3 text-sm text-paper/75 leading-relaxed">
-              Personal site and engineering blog by{" "}
+              Personal website and blog by{" "}
               <span className="text-paper font-medium">{SITE.author}</span>.
               In the end, we all just want to play.
             </p>
@@ -60,7 +60,7 @@ export function Footer() {
           <span>
             © {new Date().getFullYear()} {SITE.domain} · {SITE.author}
           </span>
-          <span>Zero gradients were used in the making of this site.</span>
+          <span>{SITE.location}</span>
         </div>
       </div>
     </footer>

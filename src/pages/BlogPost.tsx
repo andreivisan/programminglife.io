@@ -71,8 +71,8 @@ export default function BlogPost() {
   if (!post) {
     return (
       <NotFound
-        title="Essay not found."
-        message="Either the link changed, or I haven’t written that one yet."
+        title="Post not found."
+        message="This post doesn’t exist or the link may have moved."
       />
     );
   }
@@ -228,7 +228,7 @@ export default function BlogPost() {
                   ) : (
                     <>
                       <Link2 className="w-4 h-4" />
-                      Share essay
+                      Share post
                     </>
                   )}
                 </button>
@@ -247,7 +247,7 @@ export default function BlogPost() {
                     >
                       <span className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-muted">
                         <ArrowLeft className="w-3.5 h-3.5" />
-                        Newer essay
+                        Newer post
                       </span>
                       <p className="mt-2 font-editorial font-semibold text-lg leading-snug text-ink group-hover:text-signal-dark">
                         {newer.title}
@@ -263,7 +263,7 @@ export default function BlogPost() {
                       className="neo-card-press !shadow-brutal-sm p-5 group sm:text-right"
                     >
                       <span className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-muted">
-                        Older essay
+                        Older post
                         <ArrowRight className="w-3.5 h-3.5" />
                       </span>
                       <p className="mt-2 font-editorial font-semibold text-lg leading-snug text-ink group-hover:text-signal-dark">

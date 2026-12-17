@@ -13,7 +13,7 @@ function RouteFallback() {
     <div className="py-24 bg-paper">
       <div className="container max-w-3xl">
         <div className="neo-card p-8 bg-surface font-mono text-xs uppercase tracking-[0.14em] text-ink-muted">
-          Loading essay...
+          Loading...
         </div>
       </div>
     </div>

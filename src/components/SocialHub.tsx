@@ -15,11 +15,10 @@ export function SocialHub() {
       {/* Top editorial bar */}
       <div className="flex items-center justify-between px-5 py-3 border-b-2 border-ink bg-ink-deep text-paper">
         <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em]">
-          Elsewhere · {String(SOCIAL_LINKS.length).padStart(2, "0")}
+          Links
         </span>
-        <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.1em] text-mint">
-          <span className="w-2 h-2 rounded-full bg-mint inline-block" aria-hidden="true" />
-          Building
+        <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-paper/65">
+          {String(SOCIAL_LINKS.length).padStart(2, "0")}
         </span>
       </div>
 
@@ -30,7 +29,7 @@ export function SocialHub() {
             {SITE.author}
           </p>
           <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted">
-            Founder · Engineer · Author
+            Founder · Builder · Author
           </p>
 
           {/* Centered quick icon strip */}
@@ -86,7 +85,7 @@ export function SocialHub() {
                       </span>
                       {item.featured ? (
                         <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] px-2 py-0.5 rounded-full bg-mint text-ink-deep leading-none">
-                          Company
+                          My startup
                         </span>
                       ) : (
                         <span className="font-mono text-[11px] text-ink-muted truncate hidden sm:inline">

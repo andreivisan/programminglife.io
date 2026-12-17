@@ -39,7 +39,7 @@ export default function Blog() {
             <span className="neo-kicker bg-signal-soft">Blog</span>
             <span className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted">
               {String(posts.length).padStart(2, "0")}{" "}
-              {posts.length === 1 ? "essay" : "essays"}
+              {posts.length === 1 ? "post" : "posts"}
             </span>
           </div>
 
@@ -47,9 +47,7 @@ export default function Blog() {
             {SITE.blogTitle}
           </h1>
           <p className="mt-4 text-base sm:text-lg text-ink-muted max-w-2xl leading-relaxed">
-            Long-form notes on engineering craft, staying focused in a noisy industry, and
-            building software that survives past the demo. Written in plain Markdown, parsed
-            with care.
+            Notes on software engineering, focus, and building maintainable systems.
           </p>
 
           {/* Search + tag filters */}
@@ -63,8 +61,8 @@ export default function Blog() {
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search essays or topics..."
-                aria-label="Search essays"
+                placeholder="Search posts or topics..."
+                aria-label="Search posts"
                 className="w-full pl-11 pr-10 py-2.5 rounded-full border-2 border-ink bg-surface text-sm text-ink placeholder:text-ink-subtle shadow-brutal-xs focus:outline-none focus:bg-mint-soft/60"
               />
               {query && (
@@ -180,7 +178,7 @@ export default function Blog() {
                       </p>
 
                       <div className="mt-6 inline-flex items-center gap-1.5 font-display text-sm font-semibold text-ink group-hover:text-signal transition-colors">
-                        Read full essay
+                        Read post
                         <ArrowRight className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-1" />
                       </div>
                     </Link>

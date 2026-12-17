@@ -28,7 +28,7 @@ export default function Resume() {
               {SITE.author}
             </h1>
             <p className="mt-3 text-base sm:text-lg text-ink-muted max-w-2xl leading-relaxed">
-              Independent founder building privacy-first smart glasses at{" "}
+              Founder of{" "}
               <a
                 href={SITE.hudwardUrl}
                 target="_blank"
@@ -37,7 +37,7 @@ export default function Resume() {
               >
                 Hudward
               </a>
-              . Previously: Swisscom, KPN, Adyen, and ING.
+              , building privacy-first smart glasses. Previously built systems at Swisscom, KPN, Adyen, and ING.
             </p>
           </div>
 
