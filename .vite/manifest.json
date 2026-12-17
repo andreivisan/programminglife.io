@@ -1,6 +1,6 @@
 {
   "index.html": {
-    "file": "assets/index.87slRnxM.js",
+    "file": "assets/index.UKy4QE4r.js",
     "name": "index",
     "src": "index.html",
     "isEntry": true,
@@ -8,11 +8,11 @@
       "src/pages/BlogPost.tsx"
     ],
     "css": [
-      "assets/index.Dz4EGR-G.css"
+      "assets/index.yICgpkHC.css"
     ]
   },
   "src/pages/BlogPost.tsx": {
-    "file": "assets/BlogPost.Cw1rEIRG.js",
+    "file": "assets/BlogPost.DAh9-uAw.js",
     "name": "BlogPost",
     "src": "src/pages/BlogPost.tsx",
     "isDynamicEntry": true,
